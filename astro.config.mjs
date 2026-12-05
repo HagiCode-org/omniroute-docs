@@ -15,6 +15,8 @@ export default defineConfig({
   base: "/",
   integrations: [
     starlight({
+      // hagilight-starlight 0.25.0 no longer injects a default logo; keep the HagiCode icon explicitly.
+      logo: { src: "@hagicode/hagilight-core/logo.png", alt: "HagiCode" },
       title: "OmniRoute Docs",
       description: "OmniRoute provider and model routing documentation",
       favicon: "https://cdn.jsdelivr.net/npm/@hagicode/hagilight-core@0.5.0/favicon.ico",
