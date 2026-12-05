@@ -1,8 +1,6 @@
-import { locales as HAGILIGHT_LOCALES } from "@hagicode/hagilight-starlight/locales";
+import { locales as HAGILIGHT_LOCALES } from "@hagicode/hagilight-starlight/locales"
 
-export const LANGUAGE_OPTIONS = /** @type {const} */ ([
-  ...Object.values(HAGILIGHT_LOCALES).map(({ lang, label }) => ({ code: lang, label, lang })),
-]);
+export const LANGUAGE_OPTIONS = /** @type {const} */ (Object.values(HAGILIGHT_LOCALES).map(({ lang, label }) => ({ code: lang, label, lang })))
 
 export const SITE_COPY = {
   "zh-CN": {
@@ -55,12 +53,12 @@ export const SITE_COPY = {
     englishFallbackLinkLabel: "Читать оригинал на английском",
     sourceLabel: "Исходный код на GitHub",
   },
-};
+}
 
 /**
  * @param {string | undefined} locale
  * @returns {locale is keyof typeof SITE_COPY}
  */
 export function isSiteLocale(locale) {
-  return typeof locale === "string" && LANGUAGE_OPTIONS.some(({ code }) => code === locale);
+  return typeof locale === "string" && LANGUAGE_OPTIONS.some(({ code }) => code === locale)
 }

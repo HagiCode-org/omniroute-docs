@@ -1,14 +1,14 @@
-import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
-import starlight from "@astrojs/starlight";
-import hagilight from "@hagicode/hagilight-starlight";
-import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration";
-import { locales as hagilightLocales } from "@hagicode/hagilight-starlight/locales";
-import { fileURLToPath } from "node:url";
-import { discoverTopics } from "./scripts/upstream-topics.mjs";
-import { sidebarFromTopics } from "./src/lib/sidebar.mjs";
+import { defineConfig } from "astro/config"
+import sitemap from "@astrojs/sitemap"
+import starlight from "@astrojs/starlight"
+import hagilight from "@hagicode/hagilight-starlight"
+import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration"
+import { locales as hagilightLocales } from "@hagicode/hagilight-starlight/locales"
+import { fileURLToPath } from "node:url"
+import { discoverTopics } from "./scripts/upstream-topics.mjs"
+import { sidebarFromTopics } from "./src/lib/sidebar.mjs"
 
-const topics = await discoverTopics(fileURLToPath(new URL("./vendor/OmniRoute", import.meta.url)));
+const topics = await discoverTopics(fileURLToPath(new URL("./vendor/OmniRoute", import.meta.url)))
 
 export default defineConfig({
   site: "https://omniroute.hagicode.com",
@@ -21,18 +21,14 @@ export default defineConfig({
       description: "OmniRoute provider and model routing documentation",
       favicon: "https://cdn.jsdelivr.net/npm/@hagicode/hagilight-core@0.5.0/favicon.ico",
       defaultLocale: "en-US",
-      locales: Object.fromEntries(
-        Object.values(hagilightLocales).map((locale) => [locale.lang, locale]),
-      ),
+      locales: Object.fromEntries(Object.values(hagilightLocales).map((locale) => [locale.lang, locale])),
       customCss: ["./src/styles/site.css"],
       sidebar: sidebarFromTopics(Object.values(topics)),
       components: {
         MarkdownContent: "./src/components/EnglishFallbackMarkdownContent.astro",
         PageTitle: "./src/components/EnglishFallbackPageTitle.astro",
       },
-      social: [
-        { icon: "github", label: "OmniRoute source", href: "https://github.com/diegosouzapw/OmniRoute" },
-      ],
+      social: [{ icon: "github", label: "OmniRoute source", href: "https://github.com/diegosouzapw/OmniRoute" }],
       plugins: [
         hagilight({
           links: {
@@ -57,4 +53,4 @@ export default defineConfig({
     sitemap(),
     hagilightDiscovery(),
   ],
-});
+})
