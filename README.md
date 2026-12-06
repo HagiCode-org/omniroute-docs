@@ -27,6 +27,20 @@ Subscribe to be notified of new documentation:
 
 Localized feeds do not include English fallback pages.
 
+## Develop locally
+
+The English content is imported from the OmniRoute repository, which is pinned as a git submodule, so fetch it before the first build. CI runs on Node.js 22.
+
+```bash
+git submodule update --init vendor/OmniRoute
+corepack enable
+pnpm install
+pnpm run dev      # import the English docs, then start the dev server
+pnpm run build    # import the docs and build the site into dist/
+pnpm run check    # astro check, plus the import step
+pnpm test         # run the tests; run `pnpm run build` first, since some check the built output
+```
+
 ## About OmniRoute
 
 For the product itself, including source code and releases, see the [OmniRoute project](https://github.com/diegosouzapw/OmniRoute).

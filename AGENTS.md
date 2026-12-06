@@ -25,7 +25,7 @@ Before a pull request: `pnpm run check`, `pnpm run build`, `pnpm test`.
 
 ## Architecture
 
-- `vendor/OmniRoute/` — git submodule pinned at revision `release/v3.8.51`. The only article source. The importer publishes every English Markdown under upstream `docs/` (excluding `docs/i18n/` translated subdirs) plus the root `README.md` as the home page; canonical slugs preserved by `scripts/upstream-topics.mjs` (see `docs/upstream-route-map.md`).
+- `vendor/OmniRoute/` — git submodule pinned at commit `a58000c` (on the upstream branch `release/v3.8.51`). The only article source. The importer publishes every English Markdown under upstream `docs/` (excluding `docs/i18n/` translated subdirs) plus the root `README.md` as the home page; canonical slugs preserved by `scripts/upstream-topics.mjs` (see `docs/upstream-route-map.md`).
 - `scripts/import-english.mjs` → `english-source.mjs` (import/validate/rewrite/copy), `upstream-topics.mjs` (route map), `check-translation-baselines.mjs` / `update-translation-reviews.mjs` (review metadata in `src/content/upstream-translation-reviews.json`), `check-registry-neutrality.mjs` (`check:registry`).
 - `src/` — site-owned Starlight config (`content.config.ts`), `components/`, `content/`, `i18n/`, `lib/`, `pages/`, `styles/`. Generated pages and assets land under `src/content/docs/` and are Git-ignored.
 - `translations/` — unattended translation state maintained by the `doc-translation` skill; `profile.yaml` is human-owned. Nothing there is published until its wiring into the site build is done separately.
@@ -47,6 +47,7 @@ Before a pull request: `pnpm run check`, `pnpm run build`, `pnpm test`.
 ## Deployment / Publishing
 
 - CI (`.github/workflows/docs-ci.yml`) runs the same check/build/test gate on pull requests, pushes to `main` and a weekly schedule, on Node.js 22 (the deploy workflow also uses 22).
+- `.gitea/workflows/sync-main.yml` (NAS Gitea) runs on push to `main`, every 30 minutes and on manual dispatch. It fast-forwards GitHub's `main` to the NAS `main`, never force-pushes or mirrors, and needs the secret `GH_SYNC_TOKEN`.
 - `docs-deploy-gh-pages.yml` publishes a successful `main` build, assembling `dist/`, `esa.jsonc`, and `wrangler.jsonc` at the `gh-pages` branch root. The branch is force-pushed as a fresh orphan commit each time with Jekyll disabled (`force_orphan`, `enable_jekyll: false`), so it keeps no history; the payload is built in `.deploy/gh-pages` and uploaded with hidden files included. The `gh-pages` branch is a publication artifact only; hosting and custom-domain activation are separate operations.
 
 ## Package management
