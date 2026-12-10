@@ -39,6 +39,7 @@ Before a pull request: `pnpm run check`, `pnpm run build`, `pnpm test`.
 - `pnpm run check:translation-reviews` rejects changed or missing review relationships.
 - Canonical URL `https://omniroute.hagicode.com` (publishing a build does not activate DNS). English feed at `/rss.xml` and per-language feeds at `/rss.<locale>.xml`.
 - Hagilight owns header, locale chooser, footer links, content-width control, article introduction, and the optional campaign banner; OmniRoute Docs keeps fallback-aware title/content wrappers and English-source links. Analytics: GA `G-EN03FMT2Q4`, 51LA `L6b88a5yK4h2Xnci` (51LA screen recording enabled) — review privacy/consent before publishing.
+- Git: workflow form `local-hub-source` (see `hagi:repo-workflow`). Commit on `main` and `git push origin main` to the NAS hub. `.gitea/workflows/sync-main.yml` relays `main` to GitHub (fast-forward only, on push and every 30 minutes). Never push to the GitHub remote directly, and never force-push.
 
 ## Testing
 
