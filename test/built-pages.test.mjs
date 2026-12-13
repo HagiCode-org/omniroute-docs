@@ -157,7 +157,8 @@ void test("localized shared shell retains links, language switching, and reading
   assert.match(root, /data-hagilight-transit/u)
   assert.ok(root.includes('href="/zh-CN/"'))
   // The bundled HagiCode icon comes from hagilight; the site must not pin a CDN copy of it.
-  assert.doesNotMatch(config, /favicon:|cdn\.jsdelivr\.net\/npm\/@hagicode\/hagilight-core/u)
+  assert.match(config, /favicon: "\/favicon\.ico"/u)
+  assert.doesNotMatch(config, /cdn\.jsdelivr\.net\/npm\/@hagicode\/hagilight-core/u)
   assert.match(root, /<link rel="icon"[^>]*href="(?:data:image\/x-icon;base64,|\/_astro\/favicon\.[^"]+\.ico)"/u)
   assert.doesNotMatch(root, /cdn\.jsdelivr\.net\/npm\/@hagicode\/hagilight-core/u)
   assert.doesNotMatch(config, /G-EN03FMT2Q4|L6b88a5yK4h2Xnci/u)
@@ -170,9 +171,9 @@ void test("localized shared shell retains links, language switching, and reading
     const html = await page(`${code}/${sourceTopic}`)
     const faviconLinks = [...html.matchAll(/<link\b([^>]*)>/gu)].filter(([, attrs]) => /\brel="(?:icon|shortcut icon)"/u.test(attrs)).map(([, attrs]) => attrs.match(/\bhref="([^"]+)"/u)?.[1])
     assert.ok(faviconLinks.length > 0)
-    // hagilight injects the bundled HagiCode icon; Starlight still adds its own default /favicon.svg link next to it.
+    // The local /favicon.ico (Starlight) and the data URI hagilight injects are both the HagiCode icon; no CDN pin remains.
     assert.ok(faviconLinks.every((href) => !href.includes("cdn.jsdelivr.net")))
-    assert.ok(faviconLinks.some((href) => /^(?:data:image\/x-icon;base64,|\/_astro\/favicon\.)/u.test(href)))
+    assert.ok(faviconLinks.includes("/favicon.ico"))
     assert.match(html, /hagilight-site-links/u)
     if (code !== "en-US") {
       assert.ok(html.includes(`/rss.${code}.xml`), `${code} links its current-language feed`)
