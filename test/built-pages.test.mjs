@@ -152,12 +152,14 @@ void test("localized homes receive scoped styling and retain imported documentat
 void test("localized shared shell retains links, language switching, and reading controls", async () => {
   const root = await page("")
   const config = await readFile(new URL("../astro.config.mjs", import.meta.url), "utf8")
-  const sharedFavicon = "https://cdn.jsdelivr.net/npm/@hagicode/hagilight-core@0.5.0/favicon.ico"
   assert.ok(root.includes('href="/en-US/"'))
   assert.doesNotMatch(root, /http-equiv="refresh"/u)
   assert.match(root, /data-hagilight-transit/u)
   assert.ok(root.includes('href="/zh-CN/"'))
-  assert.ok(config.includes(`favicon: "${sharedFavicon}"`))
+  // The bundled HagiCode icon comes from hagilight; the site must not pin a CDN copy of it.
+  assert.doesNotMatch(config, /favicon:|cdn\.jsdelivr\.net\/npm\/@hagicode\/hagilight-core/u)
+  assert.match(root, /<link rel="icon"[^>]*href="(?:data:image\/x-icon;base64,|\/_astro\/favicon\.[^"]+\.ico)"/u)
+  assert.doesNotMatch(root, /cdn\.jsdelivr\.net\/npm\/@hagicode\/hagilight-core/u)
   assert.doesNotMatch(config, /G-EN03FMT2Q4|L6b88a5yK4h2Xnci/u)
   assert.doesNotMatch(config, /analytics:/u)
   assert.doesNotMatch(config, /StarlightHead/u)
@@ -168,7 +170,9 @@ void test("localized shared shell retains links, language switching, and reading
     const html = await page(`${code}/${sourceTopic}`)
     const faviconLinks = [...html.matchAll(/<link\b([^>]*)>/gu)].filter(([, attrs]) => /\brel="(?:icon|shortcut icon)"/u.test(attrs)).map(([, attrs]) => attrs.match(/\bhref="([^"]+)"/u)?.[1])
     assert.ok(faviconLinks.length > 0)
-    assert.deepEqual(new Set(faviconLinks), new Set([sharedFavicon]))
+    // hagilight injects the bundled HagiCode icon; Starlight still adds its own default /favicon.svg link next to it.
+    assert.ok(faviconLinks.every((href) => !href.includes("cdn.jsdelivr.net")))
+    assert.ok(faviconLinks.some((href) => /^(?:data:image\/x-icon;base64,|\/_astro\/favicon\.)/u.test(href)))
     assert.match(html, /hagilight-site-links/u)
     if (code !== "en-US") {
       assert.ok(html.includes(`/rss.${code}.xml`), `${code} links its current-language feed`)
