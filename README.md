@@ -41,6 +41,19 @@ pnpm run check    # astro check, plus the import step
 pnpm test         # run the tests; run `pnpm run build` first, since some check the built output
 ```
 
+## Repository layout
+
+- `vendor/OmniRoute/`: git submodule with the English upstream docs, the only article source (pinned in `.gitmodules`)
+- `scripts/`: the import step and the translation-review checks
+- `src/`: site-owned Starlight config, components and styles; generated pages under `src/content/docs/` are git-ignored
+- `translations/`: translation workspace (`profile.yaml` is the human-owned configuration)
+- `test/`: `node --test` suites, some of which assert on the built output
+- `.github/`: CI, the GitHub Pages publish workflow and the deploy configs
+
 ## About OmniRoute
 
 For the product itself, including source code and releases, see the [OmniRoute project](https://github.com/diegosouzapw/OmniRoute).
+
+## License
+
+This repository has no `LICENSE` file for the site code. The imported OmniRoute documentation comes from the `vendor/OmniRoute` submodule, which is MIT licensed; see that submodule's `LICENSE` file.
