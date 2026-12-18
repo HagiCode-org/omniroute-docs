@@ -43,7 +43,7 @@ pnpm test         # run the tests; run `pnpm run build` first, since some check 
 
 ## Repository layout
 
-- `vendor/OmniRoute/`: git submodule with the English upstream docs, the only article source (pinned in `.gitmodules`)
+- `vendor/OmniRoute/`: git submodule with the English upstream docs, the only article source (pinned to one commit; its URL is in `.gitmodules`)
 - `scripts/`: the import step and the translation-review checks
 - `src/`: site-owned Starlight config, components and styles; generated pages under `src/content/docs/` are git-ignored
 - `translations/`: translation workspace (`profile.yaml` is the human-owned configuration)
