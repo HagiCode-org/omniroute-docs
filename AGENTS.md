@@ -17,7 +17,7 @@ pnpm run preview              # serve the production build
 pnpm run check                # import:upstream + astro check
 pnpm run test:fast             # no-build first pass; delegates to pnpm run check
 pnpm run check:translation-reviews        # verify review metadata
-pnpm run update:translation-reviews --reviewed  # refresh review metadata
+pnpm run update:translation-reviews  # refresh review metadata (the script already passes --reviewed)
 pnpm test                    # node --test test/*.test.mjs
 ```
 
