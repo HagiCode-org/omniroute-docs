@@ -69,7 +69,7 @@ readOnly:
   - package.json
   - package-lock.json
 forbidden:
-  - repos/hagicode-local-deployment/.generated/environments/dev-a   # the owner's live deployment: no reads, writes, restarts, kills
+  - repos/hagicode-local-deployment/.generated/environments/demo-go   # the owner's live deployment: no reads, writes, restarts, kills
   - git push / stash / reset / checkout / new branches / --no-verify
   - npm install, pnpm install, builds, tests, long-running services
   - killing processes by name
