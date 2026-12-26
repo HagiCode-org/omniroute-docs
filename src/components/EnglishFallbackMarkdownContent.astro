@@ -22,6 +22,6 @@ const aiDisclosures = {
   {fallback ? <div lang="en-US"><slot /></div> : <slot />}
 </MarkdownContent>
 <style>
-  .english-fallback-notice { margin-block-end: 1.5rem; padding: .75rem 1rem; border-inline-start: .25rem solid var(--sl-color-text-accent); background: var(--sl-color-gray-6); }
+  .english-fallback-notice { margin-block-end: 1.5rem; padding: .75rem 1rem; border-inline-start: .25rem solid var(--site-accent, var(--sl-color-text-accent)); border-radius: var(--sl-radius-sm); background: var(--site-card, var(--sl-color-gray-7)); }
   .english-fallback-notice p { margin: 0; }
 </style>
