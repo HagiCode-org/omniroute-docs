@@ -29,7 +29,7 @@ Before a pull request: `pnpm run check`, `pnpm run build`, `pnpm test`.
 - `scripts/import-english.mjs` → `english-source.mjs` (import/validate/rewrite/copy), `upstream-topics.mjs` (route map), `check-translation-baselines.mjs` / `update-translation-reviews.mjs` (review metadata in `src/content/upstream-translation-reviews.json`), `check-registry-neutrality.mjs` (`check:registry`).
 - `src/` — site-owned Starlight config (`content.config.ts`), `components/`, `content/`, `i18n/`, `lib/`, `pages/`, `styles/`. Generated pages land under `src/content/docs/` and upstream assets under `public/upstream-assets/`; both are Git-ignored.
 - `translations/` — unattended translation state maintained by the `doc-translation` skill; `profile.yaml` is human-owned. Nothing there is published until its wiring into the site build is done separately.
-- `test/` — `built-pages.test.mjs`, `english-source.test.mjs`, `hagilight-discovery.test.mjs` (robots, sitemap and RSS in `dist/`), `locale-navigation.test.mjs`, `workflows.test.mjs`.
+- `test/` — `built-pages.test.mjs`, `english-source.test.mjs`, `hagilight-discovery.test.mjs` (robots, sitemap and RSS in `dist/`), `locale-navigation.test.mjs`, `theme-adoption.test.mjs`, `workflows.test.mjs`.
 - `.github/gh-pages/` — `esa.jsonc`, `wrangler.jsonc` deployment configs.
 
 ## Conventions
