@@ -1,6 +1,6 @@
 # OmniRoute Docs — Agent Guide
 
-Standalone Astro/Starlight documentation site for OmniRoute. English content is imported at build time from a pinned upstream submodule; reviewed translations and site-owned pages are managed locally. Read this before editing or building.
+Standalone Astro/Starlight documentation site for OmniRoute. English content is imported at build time from a pinned upstream submodule; translated pages are taken from the upstream `docs/i18n/` tree in the same submodule, and their review metadata and the site-owned pages are managed locally. Read this before editing or building.
 
 ## Scope and ownership
 
